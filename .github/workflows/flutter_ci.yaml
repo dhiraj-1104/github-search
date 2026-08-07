@@ -51,16 +51,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-
-      - name: Verify Firebase Credentials File
-        run: |
-          ls -l
-          test -f firebase_credentials.json && echo "File exists"
-
-      - name: Verify JSON Type
-        run: |
-          cat firebase_credentials.json | jq '.type'
+          path: flutter_github_search/build/app/outputs/flutter-apk/app-release.apk
 
       - name: Firebase App Distribution\
         uses: wzieba/Firebase-Distribution-Github-Action@v1
