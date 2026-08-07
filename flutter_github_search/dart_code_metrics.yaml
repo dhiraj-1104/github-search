@@ -1,0 +1,13 @@
+dart_code_metrics:
+
+  anti-patterns:
+    - long-method
+    - long-parameter-list
+
+  metrics:
+    cyclomatic-complexity: 20
+
+  rules:
+    - avoid-print
+    - avoid-non-null-assertion
+    - avoid-unnecessary-type-casts

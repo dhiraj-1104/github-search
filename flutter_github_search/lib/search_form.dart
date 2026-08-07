@@ -102,17 +102,17 @@ class _SearchResult extends StatelessWidget {
 }
 
 class _SearchResultItem extends StatelessWidget {
-  const _SearchResultItem({required this._item});
+  const _SearchResultItem({required this.item});
 
-  final SearchResultItem _item;
+  final SearchResultItem item;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       title: ListTile(
-        leading: CircleAvatar(child: Image.network(_item.owner.avatarUrl)),
-        title: Text(_item.fullName),
-        onTap: () => launchUrl(Uri.parse(_item.htmlUrl)),
+        leading: CircleAvatar(child: Image.network(item.owner.avatarUrl)),
+        title: Text(item.fullName),
+        onTap: () => launchUrl(Uri.parse(item.htmlUrl)),
       ),
     );
   }

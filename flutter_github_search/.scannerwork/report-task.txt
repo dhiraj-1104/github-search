@@ -1,0 +1,6 @@
+projectKey=github-search
+serverUrl=http://localhost:9000
+serverVersion=2026.4.0.125744
+dashboardUrl=http://localhost:9000/dashboard?id=github-search
+ceTaskId=84d4107d-345d-4a74-99c3-fc98a5753ddc
+ceTaskUrl=http://localhost:9000/api/ce/task?id=84d4107d-345d-4a74-99c3-fc98a5753ddc

@@ -14,7 +14,7 @@ EventTransformer<Event> debounce<Event>(Duration duration) {
 }
 
 class GithubSearchBloc extends Bloc<GithubSearchEvent, GithubSearchState> {
-  GithubSearchBloc({required this._githubRepository})
+  GithubSearchBloc({required this.githubRepository})
     : super(GithubSearchEmptyState()) {
     on<TextChanged>(_onTextChanged, transformer: debounce(_duration));
   }
@@ -32,7 +32,7 @@ class GithubSearchBloc extends Bloc<GithubSearchEvent, GithubSearchState> {
     emit(GithubSearchLoadingState());
 
     try {
-      final result = await _githubRepository.search(searchTerm);
+      final result = await githubRepository.search(searchTerm);
       emit(GithubSearchSuccessState(result.items));
     } catch (e, s) {
       log(e.toString(), stackTrace: s);
@@ -45,5 +45,5 @@ class GithubSearchBloc extends Bloc<GithubSearchEvent, GithubSearchState> {
     }
   }
 
-  final GithubRepository _githubRepository;
+  final GithubRepository githubRepository;
 }
