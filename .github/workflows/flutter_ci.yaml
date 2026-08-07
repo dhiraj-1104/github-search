@@ -52,10 +52,6 @@ jobs:
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-        
-      - name: Create Firebase Credentials
-        run: |
-          echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT}}' > firebase_credentials.json
 
       - name: Verify Firebase Credentials File
         run: |
