@@ -62,6 +62,10 @@ jobs:
           ls -l
           test -f firebase_credentials.json && echo "File exists"
 
+      - name: Verify JSON Type
+        run: |
+          cat firebase_credentials.json | jq '.type'
+
       - name: Firebase App Distribution\
         uses: wzieba/Firebase-Distribution-Github-Action@v1
 
