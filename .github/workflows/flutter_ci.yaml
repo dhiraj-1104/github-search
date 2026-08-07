@@ -57,6 +57,11 @@ jobs:
         run: |
           echo '${{ secrets.FIREBASE_SERVICE_ACCOUNT}}' > firebase_credentials.json
 
+      - name: Verify Firebase Credentials File
+        run: |
+        ls -l
+        test -f firebase_credentials.json && echo "File exists"
+
       - name: Firebase App Distribution\
         uses: wzieba/Firebase-Distribution-Github-Action@v1
 
