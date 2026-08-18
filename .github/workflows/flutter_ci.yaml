@@ -58,7 +58,7 @@ jobs:
         run: |
           semgrep scan \
             --config flutter_github_search/semgrep/flutter-security.yml \
-            lib/
+            flutter_github_search/lib/
 
       - name: Build Release APK
         run: flutter build apk --release
