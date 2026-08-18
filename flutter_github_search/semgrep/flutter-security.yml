@@ -1,0 +1,54 @@
+rules:
+
+  # Detect print statements
+  - id: flutter-no-print
+    languages:
+      - dart
+    severity: WARNING
+    message: "Avoid using print() in production code. Use a secure logger instead."
+    patterns:
+      - pattern: print(...)
+
+  # Detect hardcoded API keys
+  - id: hardcoded-api-key
+    languages:
+      - dart
+    severity: ERROR
+    message: "Possible hardcoded API key or secret."
+    patterns:
+      - pattern-regex: '(?i)(api[_-]?key|secret|password|token)\s*=\s*["''][^"'']+["'']'
+
+  # Detect HTTP instead of HTTPS
+  - id: insecure-http-url
+    languages:
+      - dart
+    severity: ERROR
+    message: "Insecure HTTP URL detected. Use HTTPS."
+    pattern-regex: 'http://[^"\s]+'
+
+  # Detect disabled certificate validation
+  - id: insecure-certificate-validation
+    languages:
+      - dart
+    severity: ERROR
+    message: "Certificate validation must not always return true."
+    pattern: |
+      $CLIENT.badCertificateCallback = (...) {
+        return true;
+      }
+
+  # Detect logging of tokens
+  - id: sensitive-token-logging
+    languages:
+      - dart
+    severity: WARNING
+    message: "Possible sensitive token logging."
+    patterns:
+      - pattern-either:
+          - pattern: print($TOKEN)
+          - pattern: log($TOKEN)
+          - pattern: debugPrint($TOKEN)
+      - metavariable-regex:
+          metavariable: $TOKEN
+          regex: '(?i).*(token|password|secret|authorization).*'
+
