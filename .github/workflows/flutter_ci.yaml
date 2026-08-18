@@ -44,22 +44,6 @@ jobs:
       - name: DCM Analysis
         run: dart run dart_code_metrics:metrics analyze lib
 
-  semgrep:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Semgrep
-        run: |
-          python -m pip install semgrep
-
-      - name: Run Semgrep Security Scan
-        run: |
-          semgrep scan \
-            --config flutter_github_search/semgrep/flutter-security.yml \
-            flutter_github_search/lib/
-
       - name: Build Release APK
         run: flutter build apk --release
 
@@ -90,5 +74,18 @@ jobs:
           --app "${{ secrets.FIREBASE_APP_ID }}" \
           --groups "qa" \
           --release-notes "Automatic build from GitHub Actions"
+  semgrep:
+    runs-on: ubuntu-latest
 
-      
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Semgrep
+        run: |
+          python -m pip install semgrep
+
+      - name: Run Semgrep Security Scan
+        run: |
+          semgrep scan \
+            --config flutter_github_search/semgrep/flutter-security.yml \
+            flutter_github_search/lib/
